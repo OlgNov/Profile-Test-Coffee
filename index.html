@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Два пончика и чашка кофе | Premium Coffee Experience</title>
+    <!-- Шрифт Inter - максимально близкий к эстетике Apple -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Design Tokens --- */
+        :root {
+            /* Apple-like Palette */
+            --bg-body: #F5F5F7; /* Фирменный светло-серый фон Apple */
+            --bg-white: rgba(255, 255, 255, 0.8);
+            --bg-glass: rgba(255, 255, 255, 0.65);
+            
+            --text-primary: #1D1D1F; /* Почти черный, мягкий */
+            --text-secondary: #86868B; /* Серый текст */
+            --accent: #6F4E37; /* Благородный кофейный */
+            
+            --radius-l: 28px; /* Крупные скругления */
+            --radius-m: 18px;
+            
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.08);
+            
+            --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1); /* Плавность iOS */
+        }
+
+        /* --- Reset & Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased; /* Сглаживание шрифтов как на Mac */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em; /* Плотный кернинг заголовков */
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1080px; /* Более узкий контейнер для фокуса */
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Animations (Scroll Reveal) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s var(--ease-apple);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Navigation (Glassmorphism) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 64px;
+            z-index: 1000;
+            background: rgba(245, 245, 247, 0.7); /* Полупрозрачный фон */
+            backdrop-filter: blur(20px); /* Сильное размытие фона */
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        /* --- Hero Section (Big Typography, Clean) --- */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: #000; /* Fallback */
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            /* Высококачественное фото кофе в темных тонах */
+            background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=2000&q=95');
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.05); /* Легкий зум для эффекта глубины */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            line-height: 1.05;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(180deg, #FFFFFF 0%, #E0E0E0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: rgba(255,255,255,0.9);
+            font-weight: 400;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Кнопка в стиле Apple */
+        .btn-cta {
+            display: inline-block;
+            background: #FFFFFF;
+            color: #000;
+            padding: 16px 40px;
+            border-radius: 980px; /* Полная пилюля */
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: transform 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+        }
+
+        /* --- Section Styling --- */
+        .section {
+            padding: 120px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+        }
+
+        /* --- Story Section (Grid Layout) --- */
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .story-text p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .story-image {
+            position: relative;
+            height: 500px;
+            border-radius: var(--radius-l);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s var(--ease-apple);
+        }
+
+        .story-image:hover img {
+            transform: scale(1.03);
+        }
+
+        /* --- Menu Section (Bento Grid - 3 items) --- */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-l);
+            overflow: hidden;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.4s var(--ease-apple);
+            box-shadow: var(--shadow-soft);
+            height: 100%;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 280px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border-radius: var(--radius-m);
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-apple);
+        }
+
+        .product-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .product-new-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #E26D5C; /* Мягкий оранжевый */
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+        }
+
+        /* --- Info/Contact Section (Clean Columns) --- */
+        .info-section {
+            background: #fff;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: left;
+        }
+
+        .info-item h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .info-item p {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .map-preview {
+            margin-top: 60px;
+            height: 300px;
+            background: #F0F0F2;
+            border-radius: var(--radius-l);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        /* --- Footer --- */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .story-grid { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; gap: 30px; }
+            .section { padding: 80px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Two Donuts.</a>
+            <div class="nav-links">
+                <a href="#about">История</a>
+                <a href="#menu">Меню</a>
+                <a href="#visit">Визит</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content reveal">
+            <h1>Кофе.<br>Переосмыслен.</h1>
+            <p>Два идеальных пончика. Одна безупречная чашка кофе.<br>Ничего лишнего.</p>
+            <a href="#menu" class="btn-cta">Выбрать вкус</a>
+        </div>
+    </section>
+
+    <!-- Раздел истории -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-text reveal">
+                    <h3>Мастерство в деталях.</h3>
+                    <p>Мы не просто варим кофе. Мы создаем утренний ритуал. Зерна класса Specialty, обжаренные локально, встречаются с пончиками, рецепт которых мы совершенствовали 5 лет.</p>
+                    <p>Мы верим в простоту. В меню нет ничего случайного. Только то, что доведено до идеала.</p>
+                </div>
+                <div class="story-image reveal">
+                    <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Бариста за работой">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Меню (3 позиции) -->
+    <section id="menu" class="section" style="background-color: #fff;">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Избранное.</h2>
+                <p>Три вкуса, которые определяют нас.</p>
+            </div>
+            
+            <div class="menu-grid">
+                <!-- Позиция 1 -->
+                <div class="product-card reveal">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1570968992077-0295da9f1c5b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Specialty Coffee">
+                    </div>
+                    <span class="product-new-badge">Классика</span>
+                    <h3>Flat White Pro</h3>
+                    <p>Двойной ристретто. Глянцевое молоко. Идеальный баланс вкуса и текстуры.</p>
+                    <span class="price">320 ₽</span>
+                </div>
+
+                <!-- Позиция 2 -->
+                <div class="product-card reveal">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1632514104273-0499d63c5d63?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Glazed Donut">
+                    </div>
+                    <span class="product-new-badge">Легенда</span>
+                    <h3>The Original Glaze</h3>
+                    <p>Воздушное тесто 24-часовой ферментации. Ванильная глазурь. Тает во рту.</p>
+                    <span class="price">190 ₽</span>
+                </div>
+
+                <!-- Позиция 3 -->
+                <div class="product-card reveal">
+                    <div class="product-image-container">
+                        <img src="https://images.unsplash.com/photo-1517701604599-bb29b5c73553?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Cold Coffee">
+                    </div>
+                    <span class="product-new-badge">Сезонное</span>
+                    <h3>Espresso Tonic</h3>
+                    <p>Холодный заряд бодрости. Эспрессо, крафтовый тоник и свежий грейпфрут.</p>
+                    <span class="price">380 ₽</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="visit" class="section info-section">
+        <div class="container">
+            <div class="info-grid reveal">
+                <div class="info-item">
+                    <h4>Локация</h4>
+                    <p>Москва<br>ул. Большая Дмитровка, 12</p>
+                </div>
+                <div class="info-item">
+                    <h4>Время</h4>
+                    <p>Ежедневно<br>07:00 — 22:00</p>
+                </div>
+                <div class="info-item">
+                    <h4>Связь</h4>
+                    <p>hello@twodonuts.com<br>+7 999 123 45 67</p>
+                </div>
+            </div>
+            
+            <div class="map-preview reveal">
+                <!-- Имитация стильной карты -->
+                <p>Здесь будет интерактивная карта Apple Maps</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Designed in Moscow. &copy; 2023 Two Donuts & Coffee.</p>
+        </div>
+    </footer>
+
+    <!-- Скрипт для анимации появления при скролле -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reveals = document.querySelectorAll('.reveal');
+
+            const scrollReveal = () => {
+                const windowHeight = window.innerHeight;
+                const elementVisible = 100;
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add('active');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', scrollReveal);
+            // Запуск один раз при загрузке, чтобы показать верхние элементы
+            scrollReveal();
+        });
+    </script>
+</body>
+</html>
